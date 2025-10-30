@@ -1,0 +1,25 @@
+kafka:
+  bootstrap_servers: "localhost:9092"
+  frames_topic: "falld.frames"
+  predictions_topic: "falld.predictions"
+  group_infer: "falld-infer"
+  group_ui: "falld-ui"
+
+model:
+  weights_path: "models/weights/latest.pt"
+  device: "auto"  # "cpu" or "cuda" or "auto"
+  window_size: 8
+  image_size: [112, 112]  # width, height to balance speed & accuracy
+  thresholds:
+    fall_prob: 0.6
+
+paths:
+  data_root: "data"
+  dataset_videos: "data/videos"
+  user_videos: "data/user_videos"
+
+training:
+  epochs: 3
+  batch_size: 4
+  lr: 1e-4
+  num_workers: 2
